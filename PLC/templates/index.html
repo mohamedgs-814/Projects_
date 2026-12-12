@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Second Hand Phone Price</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <header>
+        <h1>Know Your Phone Price Before Selling!</h1>
+    </header>
+    <hr>
+    <main>
+        <form method="post" id="phone-form" >
+            <div><b>Give Us Your Device Specifications</b></div>
+
+            <fieldset>
+                <legend>Device Details</legend>
+                <span>
+                    <label for="brand">Brand</label>
+                    <select id="brand" name="brand" required>
+                        <option value="" disabled selected>Select me</option>
+                        <option value="apple">Apple</option>
+                        <option value="samsung">Samsung</option>
+                        <option value="google">Google</option>
+                        <option value="oppo">Oppo</option>
+                        <option value="oneplus">Oneplus</option>
+                        <option value="iqoo">IQOO</option>
+                        <option value="nothing">Nothing</option>
+                        <option value="motorola">Motorola</option>
+                        <option value="poco">Poco</option>
+                        <option value="realme">Realme</option>
+                        <option value="vivo">Vivo</option>
+                        <option value="xiaomi">Xiaomi</option>
+                    </select>
+                </span>
+
+                <span>
+                    <label for="series">Series</label>
+                    <select id="series" name="series" required>
+                        <option value="" disabled selected>Select Catergory</option>
+                        <option value="Flagship">Flagship</option>
+                        <option value="Lower Flagship">Lower Flagship</option>
+                        <option value="Upper Midrange">Upper Midrange</option>
+                        <option value="Midrange">Midrange</option>
+                        <option value="Lower Midrange">Lower Midrange</option>
+                        <option value="Budget">Budget</option>
+                    </select>
+                </span>
+
+                <span>
+                    <label>
+                        How old is your phone(in months)
+                        <input name="age_months" type="number" placeholder="Age in months" value="6" min="0" max="240"
+                            required>
+                    </label>
+                </span>
+
+                <span>
+                    <label>
+                        Launch Price(₹)
+                        <input type="number" min="0" name="launch_price_rs" max="1000000" placeholder="₹ Price">
+                    </label>
+                </span>
+
+            </fieldset>
+            <br>
+
+            <fieldset>
+                <legend>Device Specifications</legend>
+
+                <div>
+                    <label>
+                        Storage(Gb)
+                        <input type="number" name="storage_gb" value="32" placeholder="Storage in Gb" min="64"
+                            max="1024" required>
+                    </label>
+
+                    <label>&emsp;
+                        Ram
+                        <input type="number" name="ram_gb" placeholder="Gb" value="6" min="2" max="24" required>
+                    </label>
+                    <label>&emsp;
+                        Battery
+                        <input type="number" name="battery_mah" placeholder="mAh" value="5000" min="1500" max="10000"
+                            required>
+                    </label>
+                </div>
+
+                <div>
+                    <span>
+                        <label>
+                            Camera
+                            <select for="camera" name="camera_condition" required>
+                                <option value="" disabled selected>Camera Condition</option>
+                                <option value="Perfect">Perfect</option>
+                                <option value="Minor issues">Minor issues</option>
+                                <option value="Faulty">Front camera faulty</option>
+                            </select>
+                        </label>
+                    </span>&emsp;
+
+
+                    <span>
+                        <label>
+                            Display
+                            <select for="display" name="display_condition" required>
+                                <option value="" disabled selected>Display Condition</option>
+                                <option value="Flawless">Flawless</option>
+                                <option value="Minor scratches">Minor scratches</option>
+                                <option value="Visible scratches">Visible scratches</option>
+                                <option value="Cracked">Cracked</option>
+                                <option value="Faulty">Faulty</option>
+                                <option value="Replaced">Replaced</option>
+                            </select>
+                        </label>
+                    </span>&emsp;
+                </div>
+
+            </fieldset>
+            <br>
+            <fieldset>
+                <legend>Additional Details</legend>
+                <span>
+                    <label>
+                        <input type="checkbox" name="has_bill" value="yes">
+                        Has Bill
+                    </label>
+                </span>
+                <span>
+                    <label>
+                        <input type="checkbox" name="has_box" value="yes">
+                        Has Box
+                    </label>
+                </span>
+                <span>
+                    <label>
+                        <input type="checkbox" name="has_charger" value="yes">
+                        Has Charger
+                    </label>
+                </span>
+                <span>
+                    <label>
+                        <input type="checkbox" name="is_5g" value="yes">
+                        Is 5G
+                    </label>
+                </span>
+            </fieldset>
+
+
+            <div>
+                <button type="submit" for="phone-form" action="{{ url_for('load') }}">Price My Phone</button>
+            </div>
+        </form>
+
+    </main>
+
+    <footer>
+        <p>Credits:Mohamed Ghouse Shariff,
+            Mohammed Hamza,
+            Mohammad Kashif Labib
+        </p>
+    </footer>
+
+
+</body>
+
+</html>

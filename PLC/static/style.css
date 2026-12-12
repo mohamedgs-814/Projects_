@@ -1,0 +1,434 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:wght@400..700&display=swap");
+
+/* =========================================================
+   Second Hand Phone Price – style.css
+   Palette: deep teal ink + marigold (the price tag) on cool mint paper.
+   Single-column form, mobile first, works on desktop too.
+   Light + dark mode follow the device setting.
+   ========================================================= */
+
+:root {
+  color-scheme: light dark;
+
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --page: #e9f0ee;
+  --surface: #ffffff;
+  --field: #f5f9f8;
+  --text: #13211f;
+  --muted: #566864;
+  --line: #d3dedb;
+  --line-strong: #b0c1bd;
+
+  --ink: #0d3b3a;          /* header band */
+  --ink-soft: #1f6b68;     /* interactive teal */
+  --on-ink-soft: #ffffff;
+  --tint: #e0f0ed;
+  --focus: rgba(31, 107, 104, 0.2);
+
+  --accent: #f5a623;       /* marigold */
+  --accent-deep: #b97508;
+  --on-accent: #1c1400;
+
+  --bad: #c2352b;
+
+  --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23566864' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 8l5 5 5-5'/%3E%3C/svg%3E");
+
+  --radius: 12px;
+  --shadow: 0 1px 2px rgba(13, 59, 58, 0.06), 0 12px 32px -8px rgba(13, 59, 58, 0.2);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #0a1312;
+    --surface: #12201f;
+    --field: #0c1918;
+    --text: #e6f1ef;
+    --muted: #93aaa6;
+    --line: #243a38;
+    --line-strong: #38534f;
+
+    --ink: #0a2a29;
+    --ink-soft: #4fc1bb;
+    --on-ink-soft: #06201f;
+    --tint: #173433;
+    --focus: rgba(79, 193, 187, 0.28);
+
+    --accent-deep: #a76405;
+    --bad: #ff8a80;
+
+    --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%2393aaa6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 8l5 5 5-5'/%3E%3C/svg%3E");
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 32px -8px rgba(0, 0, 0, 0.6);
+  }
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--page);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.5;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* ---------- Header (the one bold move) ---------- */
+header {
+  background: var(--ink);
+  border-bottom: 5px solid var(--accent);
+  padding: calc(2.25rem + env(safe-area-inset-top, 0px)) 1.25rem 6rem;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0 auto;
+  max-width: 17ch;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2rem, 7vw, 3.25rem);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+  color: #ffffff;
+}
+
+hr {
+  display: none; /* the header band already separates the sections */
+}
+
+/* ---------- Form card ---------- */
+main {
+  width: min(100% - 1.5rem, 600px);
+  margin: -4rem auto 0;
+  position: relative;
+}
+
+form {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  padding: clamp(1.25rem, 5vw, 2.25rem);
+}
+
+form br {
+  display: none;
+}
+
+.form-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.25rem;
+}
+
+/* ---------- Sections: dashed dividers like a price slip ---------- */
+fieldset {
+  min-width: 0;
+  margin: 1.5rem 0 0;
+  padding: 1.5rem 0 0;
+  border: 0;
+  border-top: 2px dashed var(--line-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+legend {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 0.75rem 0 0;
+  background: var(--surface); /* cuts the dashed line behind it */
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: -0.005em;
+}
+
+legend::before {
+  content: "";
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+fieldset span,
+fieldset > div {
+  display: block;
+  min-width: 0;
+}
+
+fieldset > div {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+/* ---------- Labels + fields ---------- */
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+input,
+select {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.7rem 0.95rem;
+  font: inherit;
+  font-size: 1rem; /* 16px stops iOS zooming into the field */
+  font-weight: 500;
+  color: var(--text);
+  background-color: var(--field);
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+input::placeholder {
+  color: var(--muted);
+  opacity: 0.7;
+}
+
+input:hover,
+select:hover {
+  border-color: var(--ink-soft);
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--ink-soft);
+  background-color: var(--surface);
+  box-shadow: 0 0 0 4px var(--focus);
+}
+
+/* Dropdowns */
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 2.75rem;
+  background-image: var(--arrow);
+  background-repeat: no-repeat;
+  background-position: right 0.9rem center;
+  background-size: 1.1rem;
+  cursor: pointer;
+}
+
+select:required:invalid {
+  color: var(--muted); /* placeholder option looks like a hint */
+}
+
+select option {
+  color: var(--text);
+  background: var(--surface);
+}
+
+/* Numbers: no tiny spinner buttons */
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Show errors only after the person has interacted */
+input:user-invalid,
+select:user-invalid {
+  border-color: var(--bad);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--bad) 18%, transparent);
+}
+
+/* ---------- Extras: tap-friendly checkbox chips ---------- */
+fieldset:last-of-type {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+fieldset:last-of-type legend {
+  grid-column: 1 / -1;
+}
+
+fieldset:last-of-type label {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 3rem;
+  padding: 0.7rem 0.9rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text);
+  background: var(--field);
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius);
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+fieldset:last-of-type label:hover {
+  border-color: var(--ink-soft);
+}
+
+fieldset:last-of-type label:has(input:checked) {
+  background: var(--tint);
+  border-color: var(--ink-soft);
+}
+
+fieldset:last-of-type label:has(input:focus-visible) {
+  box-shadow: 0 0 0 4px var(--focus);
+}
+
+input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  display: grid;
+  place-content: center;
+  width: 1.4rem;
+  min-height: 0;
+  height: 1.4rem;
+  padding: 0;
+  border-radius: 7px;
+  background-color: var(--surface);
+  cursor: pointer;
+}
+
+input[type="checkbox"]::before {
+  content: "";
+  width: 0.8rem;
+  height: 0.8rem;
+  background: var(--on-ink-soft);
+  clip-path: polygon(14% 52%, 0 66%, 38% 100%, 100% 24%, 86% 10%, 37% 72%);
+  transform: scale(0);
+  transition: transform 0.15s ease;
+}
+
+input[type="checkbox"]:checked {
+  background-color: var(--ink-soft);
+  border-color: var(--ink-soft);
+}
+
+input[type="checkbox"]:checked::before {
+  transform: scale(1);
+}
+
+input[type="checkbox"]:focus {
+  box-shadow: none; /* the chip shows the focus ring instead */
+}
+
+/* ---------- Submit: the price tag ---------- */
+.actions,
+main > div {
+  margin-top: 1.5rem; /* space between the form card and the button */
+}
+
+button {
+  display: block;
+  width: 100%;
+  min-height: 3.5rem;
+  padding: 0.9rem 1.25rem;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.005em;
+  color: var(--on-accent);
+  background: var(--accent);
+  border: 0;
+  border-radius: 14px;
+  box-shadow: 0 4px 0 var(--accent-deep);
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 0 var(--accent-deep);
+  filter: brightness(1.04);
+}
+
+button:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--accent-deep);
+}
+
+button:focus-visible {
+  outline: 3px solid var(--ink-soft);
+  outline-offset: 3px;
+}
+
+/* ---------- Optional: show the predicted price here ---------- */
+.result {
+  margin-top: 1.25rem;
+  padding: 1.1rem 1.25rem;
+  text-align: center;
+  background: var(--tint);
+  border: 1.5px solid var(--ink-soft);
+  border-radius: 14px;
+}
+
+.result strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 7vw, 2.5rem);
+  letter-spacing: -0.02em;
+}
+
+/* ---------- Footer ---------- */
+footer {
+  margin-top: auto;
+  padding: 2.5rem 1rem 1.5rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+footer p {
+  margin: 0 auto;
+  max-width: 46ch;
+}
+
+/* ---------- Very small phones ---------- */
+@media (max-width: 380px) {
+  fieldset:last-of-type {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Respect reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}
