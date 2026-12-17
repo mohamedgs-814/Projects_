@@ -1,0 +1,128 @@
+#These are the Module And Packages used to train our model
+import pandas as pd             #Helps reading data from excel
+import numpy as np
+from sklearn.preprocessing import OneHotEncoder,StandardScaler #Scaling
+from sklearn.model_selection import train_test_split    #Helps splitting data in 80% (training)-20% (testing)
+from sklearn.linear_model import LinearRegression       #Algorithm used to train model
+from sklearn.metrics import mean_absolute_error         #Mathematical equation to measure error in prediction
+
+
+data=pd.read_excel("used_phone_prices_clean.xlsx")  #Reading data with the help of pandas
+
+
+"=================================Dividing the columns based on categories ===================================="
+numeric_col=["age_months","ram_gb","storage_gb","battery_mah","launch_price_rs"]    #Columns which has answer in numeric value
+category_col=["series","display_condition","camera_condition","brand"]  #Columns with answer not in form of numbers or binary
+binary_col=["has_box","has_bill","has_charger","is_5g"]         #Columns which has answer in form of binary values
+
+
+
+"=============================Splitting Data========================================="
+#Splitting data to train our model 80-20 percent rule
+X=data.drop(columns=["price_rs"])       #Dropping price_rs column from data and storing the rest
+y=np.log(data["price_rs"])                    #Kepping the price_rs column from data and dropping the rest 
+X_train,X_test,y_train,y_test=train_test_split(X,y,test_size=.20,random_state=45)          #Divided the data into 80-20 using train_test_split() method
+#X,y are the data & test_size=.20 refers to keep 20% data for testing and 80% for training
+
+
+
+"=============================Organizing Data======================="
+#As there are multiple categories we are creating a new columns for each categories 
+enc=OneHotEncoder(drop="first",sparse_output=False,handle_unknown="ignore") #OneHotEncoder help us to divide the categories present into new columns
+#sparse_output=False creates an numpy array of 0's and 1's so model can understand 
+#handle_unkown=ignore help model to answer the questions which it has never seen from data given
+x_cat_clean_train=enc.fit_transform(X_train[category_col])   #From fit_transform method model analyze the data and then creates new_columns
+#passed the category columns from X_train   
+x_cat_clean_test=enc.transform(X_test[category_col])
+#passed category columns from  X_test
+
+
+
+"============================Squeezing Large Numbers=========================="
+scalar=StandardScaler()
+x_scalar_train=scalar.fit_transform(X_train[numeric_col])
+x_scalar_test=scalar.transform(X_test[numeric_col])
+
+
+
+
+"=============================Gluing Data========================="
+#Adding glue to the all divided columns i.e previously we divided data based on columns and scaled numeric columns
+def glue(numeric_part,category_part,data):
+
+    final_data=pd.concat(
+        [
+        pd.DataFrame(numeric_part,columns=numeric_col),
+        pd.DataFrame(category_part,columns=enc.get_feature_names_out()),
+        data[binary_col].reset_index(drop=True)
+        ]
+        ,axis=1)
+    
+    return final_data
+
+X_train_final=glue(x_scalar_train,x_cat_clean_train,X_train)   #Glued the training data and its final
+
+
+X_test_final=glue(x_scalar_test,x_cat_clean_test,X_test)   #Glued the testing data and its final
+
+
+"================================Training Model=========================="
+#Training Model based on LinearRegression Algorithm
+model=LinearRegression()
+model.fit(X_train_final, np.exp(y_train))          #from fit_transform method model learns from data
+result_train = model.predict(X_test_final)  #predict method is used to predict the data
+
+
+
+"================================USER INPUT===================================="
+
+#Storing User Input inside lists
+brand=[input("Enter Brand of your Phone:").capitalize()]
+series=[input("Series:")]
+age_months=[input("Age of Phone in (months):")]
+storage_gb=[input("Storage in Gb (<1024gb):")]
+ram_gb=[input("Ram in Gb (<24gb):")]
+battery_mah=[input("Battery in mAh:")]
+camera_condition=[input("Camera Condtion(Excellent, Minor issues)")]
+display_condition=[input("Display Condition:(Perfect, Minor scratches)")]
+has_box=[1 if input("Has box? (yes/no):").lower()=="yes" else 0]
+has_bill=[1 if input("Has bill? (yes/no):").lower()=="yes" else 0]
+has_charger=[1 if input("Has Charger? (yes/no):").lower()=="yes" else 0]
+is_5g=[1 if input("Is Your Phone 5g? (yes/no):").lower()=="yes" else 0]
+launch_price_rs=[input("Enter Launch Price (yes/no):")]
+
+#Created a dictionary of phone
+phone={
+    "brand":brand,
+    "series":series,
+    "age_months":age_months,
+    "storage_gb":storage_gb,
+    "ram_gb":ram_gb,
+    "battery_mah":battery_mah,
+    "camera_condition":camera_condition,
+    "display_condition":display_condition,
+    "has_box":has_box,
+    "has_bill":has_bill,
+    "has_charger":has_charger,
+    "is_5g":is_5g,
+    "launch_price_rs":launch_price_rs
+}
+
+#Converting the User input into data frame 
+my_phone=pd.DataFrame(phone)
+
+user_numeric_cols=scalar.transform(my_phone[numeric_col])
+user_category_cols=enc.transform(my_phone[category_col])
+user_data=my_phone
+
+#Gluing the columns 
+my_phone=glue(user_numeric_cols,user_category_cols,user_data)
+
+#Results from our model
+result = model.predict(my_phone)[0]
+
+
+
+print("---------RESULT-----------")
+print(f"Your {phone["brand"][0]} can be best selled at ,₹{round(result,2)}")
+print("This is an just Estimated Price \n Price can be plus or minus:",mean_absolute_error(np.exp(y_test), result_train))

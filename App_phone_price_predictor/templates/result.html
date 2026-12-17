@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Phone Price</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="result-page">
+    <header>
+        <h1>Here’s your price</h1>
+    </header>
+    <hr>
+    <main>
+        <div class="price-tag">
+            <p>Your {{ brand|title }} phone can be best sold for</p>
+            <p class="price">₹{{ price }}</p>
+            <p>This is an estimate. Compare it with similar listings.</p>
+        </div>
+        <a class="button" href="{{ url_for('load') }}">Price another phone</a>
+    </main>
+    <footer>
+        <p>Credits: Mohamed Ghouse Shariff, Mohammed Hamza, Mohammad Kashif Labib</p>
+    </footer>
+</body>
+
+</html>
